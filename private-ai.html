@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private AI app and drive — CappedAI</title>
+  <meta name="description" content="CappedAI runs open-source AI privately on your phone or drive. No internet required, no subscription, no server that sees your data. Knowledge packs with live data that becomes permanent local knowledge.">
+  <meta property="og:title" content="Private AI app and drive — CappedAI">
+  <meta property="og:description" content="Open-source AI on your phone or drive. Offline by default. Knowledge packs that accumulate live data into permanent local knowledge.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.cappedai.com/private-ai.html">
+  <meta property="og:image" content="https://www.cappedai.com/og-private-ai.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private AI app and drive — CappedAI">
+  <meta name="twitter:description" content="Open-source AI on your phone or drive. Offline by default.">
+  <meta name="twitter:image" content="https://www.cappedai.com/og-private-ai.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    @font-face {
+      font-family: Figtree; src: url(figtree.woff2) format('woff2');
+      font-weight: 300 900; font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --bg: #fff; --mist: #f3f4f5; --card: #fff;
+      --red: #d30a0a; --red-deep: #a80606; --red-pale: #ffe5e5;
+      --ink: #17181a; --soft: #55585e; --line: #dedfe2;
+      --green: #0b7a4b; --green-pale: #e3f4ec;
+      --max: 1220px; --pad: 20px;
+      --gutter: max(20px, calc((100vw - 1180px) / 2));
+      --font: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'SF Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font); font-size: 17px;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+    section { padding: clamp(72px, 9vw, 128px) 0; }
+
+    /* ── Nav and footer, shared with the homepage ── */
+    .nav {
+      position: sticky; top: 0; z-index: 10; background: #fff;
+      display: flex; align-items: center; gap: 30px;
+      height: 72px; padding: 0 var(--gutter); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+    .nav-link { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; }
+    .nav-link:hover { color: var(--red); }
+    .nav-cta {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px;
+      background: var(--red); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--red-deep); }
+    footer { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding: 32px var(--gutter); border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+    footer span { margin-right: auto; }
+    .foot-slogan { flex-basis: 100%; margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }
+    footer a { color: inherit; text-decoration: none; padding: 8px 0; }
+    footer a:hover { color: var(--red); }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 760px) { .nav-link { display: none; } }
+
+    /* ── Hero ── */
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; padding: 0; min-height: min(720px, calc(100vh - 72px)); }
+    .hero-inner { align-self: center; min-width: 0; padding: 64px 56px 64px var(--gutter); }
+    .hero-art { background: var(--red); display: flex; align-items: center; padding: 48px var(--gutter) 48px 48px; min-width: 0; }
+    .hero-art svg { width: 100%; height: auto; }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-inner { padding: 52px 20px 48px; }
+      .hero-art { padding: 36px 20px; justify-content: center; }
+      .hero-art svg { max-width: 420px; }
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 28px;
+    }
+    
+
+    h1 {
+      font-family: var(--font);
+      font-size: clamp(40px, 6.5vw, 74px); font-weight: 700;
+      line-height: 1.07; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 28px;
+    }
+    h1 em { font-style: normal; color: var(--red); }
+
+    .hero-sub {
+      font-size: clamp(17px, 2vw, 20px); color: var(--soft);
+      max-width: 580px; margin-bottom: 14px; line-height: 1.6;
+    }
+    .hero-sub-2 {
+      font-size: 15px; color: var(--soft);
+      max-width: 560px; margin-bottom: 44px; line-height: 1.6;
+    }
+    .hero-sub-2 strong { color: var(--ink); }
+
+    .testflight-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .tf-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--red); color: #fff; padding: 13px 22px;
+      border-radius: 26px; font-size: 15px; font-weight: 700;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .tf-btn:hover { background: var(--red-deep); }
+    .tf-label { font-size: 13px; font-weight: 400; opacity: 0.85; display: block; margin-top: 1px; }
+    .drive-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--ink);
+      border: 1px solid rgba(23,24,26,0.4); padding: 13px 22px;
+      border-radius: 26px; font-size: 15px; font-weight: 700;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .drive-btn:hover { background: var(--mist); border-color: var(--ink); }
+    .coming-soon-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(23,24,26,0.04); color: var(--soft);
+      border: 1px solid rgba(23,24,26,0.1); padding: 13px 22px;
+      border-radius: 26px; font-size: 15px; font-weight: 600;
+      cursor: default; position: relative;
+    }
+    .coming-soon-btn .cs-badge {
+      font-size: 13px; font-weight: 800; background: rgba(211,10,10,0.2);
+      color: var(--red); padding: 2px 7px; border-radius: 3px;
+    }
+    .cta-coming-soon {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(23,24,26,0.04); color: var(--soft);
+      border: 1px solid rgba(23,24,26,0.1); padding: 14px 28px;
+      border-radius: 26px; font-size: 16px; font-weight: 600;
+      cursor: default;
+    }
+    .cta-coming-soon .cs-badge {
+      font-size: 13px; font-weight: 800; background: rgba(211,10,10,0.2);
+      color: var(--red); padding: 2px 7px; border-radius: 3px;
+    }
+
+    .email-form { display: flex; gap: 10px; flex-wrap: wrap; max-width: 460px; }
+    .email-form input[type="email"] {
+      flex: 1; min-width: 200px; background: #fff;
+      border: 1px solid #8d9097; border-radius: 10px;
+      padding: 12px 16px; color: var(--ink); font-size: 15px;
+      font-family: var(--font); outline: none; transition: border-color 0.2s;
+    }
+    .email-form input[type="email"]::placeholder { color: var(--soft); }
+    .email-form input[type="email"]:focus { border-color: var(--red); }
+    .email-form button {
+      background: transparent; color: var(--ink);
+      border: 1px solid #8d9097; border-radius: 26px;
+      padding: 12px 22px; font-size: 15px; font-weight: 600;
+      font-family: var(--font); cursor: pointer; transition: all 0.2s;
+    }
+    .email-form button:hover { border-color: var(--red); color: var(--ink); }
+    .form-note { margin-top: 10px; font-size: 13px; color: var(--soft); }
+    .success-msg { display: none; align-items: center; gap: 8px; font-size: 15px; color: var(--green); margin-top: 10px; }
+    .success-msg.show { display: flex; }
+
+    .proof-bar {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 8px; padding: 14px 20px; margin-top: 44px;
+    }
+    .proof-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0; animation: blink 2.4s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+    .proof-text { font-size: 14px; color: var(--soft); }
+    .proof-text strong { color: var(--ink); }
+
+    /* ── Section headers ── */
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 68px; }
+    .section-eyebrow {
+      font-size: 16px; font-weight: 600; color: var(--red); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font); font-size: clamp(26px, 3.8vw, 42px);
+      font-weight: 700; letter-spacing: -0.025em;
+      line-height: 1.15; color: var(--ink); margin-bottom: 14px;
+    }
+    .section-sub { font-size: 17px; color: var(--soft); line-height: 1.6; }
+
+    /* ══ TIERS ══ */
+    .tiers { background: var(--mist); }
+    .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 780px) { .tiers-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
+
+    .tiers-note { max-width: 640px; margin: 32px auto 0; text-align: center; color: var(--soft); }
+    .tiers-note a { color: var(--ink); font-weight: 600; }
+
+    .tier-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 10px; padding: 36px 28px;
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .tier-card:hover { transform: translateY(-3px); }
+    .tier-card.featured { border-color: var(--red); background: linear-gradient(160deg, var(--card) 60%, rgba(211,10,10,0.08) 100%); }
+    .tier-card.drive-tier { border-color: var(--ink); background: linear-gradient(160deg, var(--card) 60%, rgba(23,24,26,0.07) 100%); }
+
+    .tier-badge {
+      position: absolute; top: 0; right: 0;
+      font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 0 9px 0 8px;
+    }
+    .tier-badge.popular { background: var(--red); color: #fff; }
+    .tier-badge.hardware { background: var(--ink); color: var(--bg); }
+
+    .tier-name { font-size: 13px; font-weight: 800; color: var(--soft); margin-bottom: 8px; }
+    .tier-headline { font-family: var(--font); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 6px; line-height: 1.2; }
+    .tier-sub { font-size: 13px; color: var(--soft); margin-bottom: 24px; line-height: 1.5; }
+    .tier-divider { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
+
+    .tier-features { list-style: none; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .tier-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--soft); line-height: 1.5; }
+    .tier-features li .check { flex-shrink: 0; margin-top: 1px; }
+    .tier-features li.on .check { color: var(--green); }
+    .tier-features li.off .check { color: rgba(23,24,26,0.4); }
+    .tier-features li.off { color: #6a6d73; }
+
+    .tier-cta {
+      display: block; width: 100%; text-align: center; margin-top: 28px; padding: 12px;
+      border-radius: 26px; font-size: 15px; font-weight: 700; font-family: var(--font);
+      text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .tier-cta.outline { background: transparent; color: var(--soft); border: 1px solid var(--line); }
+    .tier-cta.outline:hover { border-color: var(--red); color: var(--ink); }
+    .tier-cta.solid { background: var(--red); color: #fff; }
+    .tier-cta.solid:hover { background: var(--red-deep); }
+    .tier-cta.gold { background: var(--ink); color: var(--bg); }
+    .tier-cta.gold:hover { background: #34363a; }
+
+    /* ══ LIVING KNOWLEDGE ══ */
+    .living { background: #fff; }
+
+    .living-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    @media (max-width: 720px) { .living-layout { grid-template-columns: 1fr; gap: 48px; } }
+
+    .living-copy h2 {
+      font-family: var(--font); font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 700; letter-spacing: -0.025em; line-height: 1.15;
+      color: var(--ink); margin-bottom: 20px;
+    }
+    .living-copy p { font-size: 16px; color: var(--soft); line-height: 1.65; margin-bottom: 16px; }
+    .living-copy p:last-of-type { margin-bottom: 0; }
+    .living-copy strong { color: var(--ink); }
+
+    /* The differentiator callout */
+    .differentiator {
+      margin-top: 28px; padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(211,10,10,0.08), rgba(85,88,94,0.08));
+      border: 1px solid rgba(211,10,10,0.3);
+      border-radius: 8px;
+    }
+    .differentiator p {
+      font-size: 16px; color: var(--ink); font-style: italic;
+      line-height: 1.55; margin-bottom: 0 !important;
+    }
+    .differentiator p strong { color: var(--red-deep); font-style: normal; }
+
+    /* Architecture diagram with feedback loop */
+    .arch-diagram { display: flex; flex-direction: column; gap: 0; }
+    .arch-diagram-label {
+      font-size: 13px; font-weight: 700; color: var(--soft); margin-bottom: 12px;
+    }
+
+    .arch-row {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 8px; padding: 13px 16px;
+      display: flex; align-items: center; gap: 10px;
+      position: relative;
+    }
+    .arch-row.highlight-purple { border-color: rgba(85,88,94,0.4); background: linear-gradient(90deg, var(--card), rgba(85,88,94,0.07)); }
+    .arch-row.highlight-teal   { border-color: rgba(211,10,10,0.4);   background: linear-gradient(90deg, var(--card), rgba(211,10,10,0.07)); }
+    .arch-row.highlight-green  { border-color: rgba(11,122,75,0.4);  background: linear-gradient(90deg, var(--card), rgba(11,122,75,0.07)); }
+
+    .arch-text { flex: 1; }
+    .arch-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .arch-sub { font-size: 13px; color: var(--soft); margin-top: 2px; font-family: var(--mono); }
+
+    .arch-badge {
+      font-size: 13px; font-weight: 700; padding: 3px 7px;
+      border-radius: 3px; white-space: nowrap; flex-shrink: 0;
+    }
+    .arch-badge.local    { background: var(--green-pale);  color: var(--green); }
+    .arch-badge.opt      { background: var(--red-pale);   color: var(--red); }
+    .arch-badge.mcp      { background: var(--mist); color: var(--soft); }
+    .arch-badge.grows    { background: var(--red-pale);   color: var(--red-deep); }
+
+    /* Connector lines */
+    .arch-connector {
+      display: flex; align-items: center; padding: 2px 16px;
+      font-size: 13px; color: var(--soft); font-family: var(--mono);
+      gap: 6px; position: relative;
+    }
+    .arch-connector::before { content: '↓'; color: var(--line); font-size: 14px; }
+
+    /* The feedback loop — write-back arrow */
+    .arch-writeback-wrap {
+      display: grid; grid-template-columns: 1fr auto; gap: 0; align-items: stretch;
+    }
+    .arch-writeback-col { display: flex; flex-direction: column; gap: 0; }
+    .arch-feedback {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 8px; gap: 4px;
+    }
+    .arch-feedback-line {
+      width: 2px; flex: 1; background: linear-gradient(to bottom, var(--red-deep), var(--soft));
+      min-height: 20px; border-radius: 1px;
+    }
+    .arch-feedback-label {
+      font-size: 13px; font-weight: 700;
+      color: var(--red-deep); writing-mode: vertical-lr; transform: rotate(180deg);
+      white-space: nowrap; padding: 4px 0;
+    }
+    .arch-feedback-arrow { font-size: 13px; color: var(--red-deep); }
+
+    /* Pack cards */
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 48px; }
+    .pack-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 8px; padding: 20px 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pack-card:hover { border-color: rgba(211,10,10,0.4); transform: translateY(-2px); }
+    .pack-card.has-tools { border-color: rgba(211,10,10,0.3); }
+    .pack-emoji { font-size: 26px; margin-bottom: 10px; }
+    .pack-name { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .pack-agent { font-size: 13px; color: var(--soft); }
+    .pack-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .pack-tag {
+      font-size: 13px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
+    }
+    .pack-tag.offline { background: var(--green-pale); color: var(--green); }
+    .pack-tag.living  { background: var(--red-pale);  color: var(--red-deep); }
+    .pack-tag.coming  { background: rgba(23,24,26,0.06); color: var(--soft); }
+
+    /* ══ MODEL LIBRARY ══ */
+    .models-section { background: var(--mist); }
+    .os-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    @media (max-width: 720px) { .os-layout { grid-template-columns: 1fr; gap: 48px; } }
+
+    .os-copy h2 {
+      font-family: var(--font); font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 700; letter-spacing: -0.025em; line-height: 1.15;
+      color: var(--ink); margin-bottom: 20px;
+    }
+    .os-copy p { font-size: 16px; color: var(--soft); line-height: 1.65; margin-bottom: 14px; }
+    .os-copy p:last-child { margin-bottom: 0; }
+    .os-copy .hl { color: var(--ink); font-weight: 600; }
+
+    .model-browser { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .browser-bar { background: rgba(23,24,26,0.04); border-bottom: 1px solid var(--line); padding: 11px 16px; display: flex; align-items: center; gap: 10px; }
+    .browser-dots { display: flex; gap: 5px; }
+    .browser-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(23,24,26,0.1); }
+    .browser-title { font-size: 13px; color: var(--soft); font-family: var(--mono); }
+    .browser-body { padding: 16px 20px; }
+    .search-bar { background: rgba(23,24,26,0.04); border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; font-size: 13px; color: var(--soft); font-family: var(--mono); margin-bottom: 14px; }
+    .model-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(23,24,26,0.05); }
+    .model-row:last-child { border-bottom: none; }
+    .model-info { flex: 1; }
+    .model-name-text { font-size: 13px; font-weight: 600; color: var(--ink); font-family: var(--mono); }
+    .model-meta { font-size: 13px; color: var(--soft); margin-top: 2px; }
+    .model-size { font-size: 13px; color: var(--soft); font-family: var(--mono); margin: 0 14px; }
+    .mbtn { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 3px; border: none; cursor: pointer; font-family: var(--font); }
+    .mbtn.dl { background: var(--red); color: #fff; }
+    .mbtn.ok { background: var(--green-pale); color: var(--green); border: 1px solid rgba(11,122,75,0.3); }
+    .mbtn.lock { background: var(--mist); color: var(--ink); border: 1px solid rgba(23,24,26,0.25); font-size: 13px; }
+
+    /* ══ PRIVACY ══ */
+    .privacy { background: var(--bg); }
+    .privacy-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    @media (max-width: 720px) { .privacy-layout { grid-template-columns: 1fr; gap: 48px; } }
+    .privacy-copy h2 { font-family: var(--font); font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); margin-bottom: 20px; }
+    .privacy-copy p { font-size: 16px; color: var(--soft); line-height: 1.65; margin-bottom: 14px; }
+    .privacy-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .privacy-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--soft); }
+    .privacy-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    .data-flow { display: flex; flex-direction: column; gap: 8px; }
+    .flow-label-head { font-size: 13px; font-weight: 700; color: var(--soft); margin-bottom: 4px; }
+    .flow-row { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 13px 16px; }
+    .flow-text { flex: 1; }
+    .flow-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .flow-sub { font-size: 13px; color: var(--soft); margin-top: 2px; font-family: var(--mono); }
+    .flow-badge { font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+    .flow-badge.local   { background: var(--green-pale); color: var(--green); }
+    .flow-badge.opt     { background: var(--red-pale);  color: var(--red); }
+    .flow-badge.blocked { background: rgba(239,68,68,0.12); color: #a80606; }
+
+    /* ══ CTA ══ */
+    .cta-section { text-align: center; padding: clamp(80px, 10vw, 140px) 0; background: var(--mist); }
+    .cta-section h2 { font-family: var(--font); font-size: clamp(32px, 5vw, 54px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 14px; line-height: 1.1; }
+    .cta-section p { font-size: 18px; color: var(--soft); margin-bottom: 44px; }
+    .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+    .cta-tf { display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: #fff; padding: 14px 28px; border-radius: 26px; font-size: 16px; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+    .cta-tf:hover { background: var(--red-deep); }
+    .cta-drive { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--ink); border: 1px solid rgba(23,24,26,0.4); padding: 14px 28px; border-radius: 26px; font-size: 16px; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .cta-drive:hover { background: var(--mist); border-color: var(--ink); }
+    .cta-or { font-size: 13px; color: var(--soft); margin-bottom: 16px; }
+    .cta-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 440px; margin: 0 auto; }
+    .cta-form input[type="email"] { flex: 1; min-width: 200px; background: #fff; border: 1px solid #8d9097; border-radius: 10px; padding: 13px 18px; color: var(--ink); font-size: 15px; font-family: var(--font); outline: none; transition: border-color 0.2s; }
+    .cta-form input[type="email"]::placeholder { color: var(--soft); }
+    .cta-form input[type="email"]:focus { border-color: var(--red); }
+    .cta-form button { background: transparent; color: var(--ink); border: 1px solid #8d9097; border-radius: 26px; padding: 13px 22px; font-size: 15px; font-weight: 600; font-family: var(--font); cursor: pointer; transition: all 0.2s; }
+    .cta-form button:hover { border-color: var(--red); color: var(--ink); }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-family: var(--font); font-size: 15px; color: var(--soft);
+                   display: flex; align-items: center; gap: 9px; }
+    .footer-logo img { width: 24px; height: 24px; display: block; opacity: 0.9; }
+    .footer-logo em { font-style: normal; color: var(--red); }
+    .footer-copy { font-size: 13px; color: var(--soft); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--soft); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><img src="logo-64.png" width="36" height="36" alt="">CappedAI</a>
+  <a href="#tiers" class="nav-link">Options</a>
+  <a href="#packs" class="nav-link">Packs</a>
+  <a href="#models" class="nav-link">Models</a>
+  <a href="#early-access" class="nav-cta">Join the list</a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Coming Soon</div>
+
+      <h1>Private AI.<br>No cloud.<br><em>Your choice.</em></h1>
+
+      <p class="hero-sub">
+        CappedAI runs open-source AI privately on your phone or drive —
+        no internet required, no subscription, no server that sees your data.
+      </p>
+      <p class="hero-sub-2">
+        <strong>Free app to start.</strong> Expand with knowledge packs
+        that accumulate live data into permanent local knowledge.
+        Or get a drive shipped pre-loaded and ready to go.
+      </p>
+
+      <div class="testflight-row">
+        <div class="coming-soon-btn">
+          <span>iOS App</span>
+          <span class="cs-badge">Coming Soon</span>
+        </div>
+        <a href="#early-access" class="drive-btn">Get notified when drives ship</a>
+      </div>
+
+      <form class="email-form" id="hero-form" onsubmit="handleSubmit(event,'hero')">
+        <input type="email" placeholder="or enter email for updates" autocomplete="email">
+        <button type="submit">Notify me</button>
+      </form>
+      <div class="success-msg" id="hero-success">✓ You're on the list.</div>
+
+      <div class="proof-bar">
+        <div class="proof-dot"></div>
+        <div class="proof-text"><strong>Airplane mode on. WiFi off.</strong> CappedAI still responds.</div>
+      </div>
+    </div>
+    <div class="hero-art">
+    <svg viewBox="0 0 420 220" role="img" aria-label="A USB-C drive">
+      <rect x="22" y="58" width="290" height="124" rx="22" fill="#6e0303"/>
+      <rect x="22" y="46" width="290" height="124" rx="22" fill="#17181a"/>
+      <path d="M44 46h246a22 22 0 0 1 22 22v4H22v-4a22 22 0 0 1 22-22z" fill="#34363a"/>
+      <rect x="312" y="80" width="18" height="56" rx="4" fill="#8d9097"/>
+      <rect x="330" y="88" width="62" height="40" rx="14" fill="#e3e4e7"/><rect x="330" y="112" width="62" height="16" rx="8" fill="#b9bcc2"/>
+      <rect x="380" y="100" width="12" height="16" rx="6" fill="#55585e"/>
+      <text x="50" y="128" fill="#fff" font-family="Figtree, sans-serif" font-size="30" font-weight="700" letter-spacing="-.6">CappedAI</text>
+      <circle cx="282" cy="118" r="6" fill="#ff5a5a"/>
+    </svg>
+    </div>
+</section>
+
+<!-- ── Tiers ── -->
+<section class="tiers" id="tiers">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Three ways in</div>
+      <h2 class="section-title">Start free. Go deeper when you're ready.</h2>
+      <p class="section-sub">The open-source models are free. CappedAI gives you a private, offline way to run them — on whatever hardware you already have. The free app ships first; Pro and the drive follow.</p>
+    </div>
+
+    <div class="tiers-grid">
+
+      <div class="tier-card">
+        <div class="tier-name">Free App</div>
+        <div class="tier-headline">Private AI on your phone</div>
+        <div class="tier-sub">Download and go. No credit card, no account, no cloud.</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li class="on"><span class="check">✓</span> Private AI chat, fully offline</li>
+          <li class="on"><span class="check">✓</span> Curated starter models included</li>
+          <li class="on"><span class="check">✓</span> Conversation history on device</li>
+          <li class="on"><span class="check">✓</span> Knowledge packs — install from the library</li>
+          <li class="on"><span class="check">✓</span> iOS — coming soon</li>
+          <li class="off"><span class="check">✗</span> Living knowledge — packs that update themselves</li>
+          <li class="off"><span class="check">✗</span> Full model library</li>
+          <li class="off"><span class="check">✗</span> Text-to-image generation</li>
+        </ul>
+        <div class="tier-cta outline" style="cursor:default;opacity:0.5;">
+          iOS App — Coming Soon
+        </div>
+      </div>
+
+      <div class="tier-card featured">
+        <div class="tier-badge popular">Coming soon</div>
+        <div class="tier-name">Pro App</div>
+        <div class="tier-headline">Knowledge packs that learn</div>
+        <div class="tier-sub">Domain expertise that grows smarter every time you're online.</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li class="on"><span class="check">✓</span> Everything in Free</li>
+          <li class="on"><span class="check">✓</span> Living knowledge — live data written to drive</li>
+          <li class="on"><span class="check">✓</span> Combine multiple packs in one chat</li>
+          <li class="on"><span class="check">✓</span> Document intelligence (PDF, CSV, text)</li>
+          <li class="on"><span class="check">✓</span> No account, no sign-in</li>
+          <li class="off"><span class="check">✗</span> Full HuggingFace model library</li>
+          <li class="off"><span class="check">✗</span> Text-to-image generation</li>
+        </ul>
+        <a href="#early-access" class="tier-cta solid">Get early access</a>
+      </div>
+
+      <div class="tier-card drive-tier">
+        <div class="tier-badge hardware">Hardware</div>
+        <div class="tier-name">CappedAI Drive</div>
+        <div class="tier-headline">Everything. Pre-loaded. Shipped to you.</div>
+        <div class="tier-sub">High-speed USB-C drive with models downloaded and ready on arrival.</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li class="on"><span class="check">✓</span> Everything in Pro</li>
+          <li class="on"><span class="check">✓</span> High-speed USB-C drive included</li>
+          <li class="on"><span class="check">✓</span> Models pre-downloaded, ready on arrival</li>
+          <li class="on"><span class="check">✓</span> Full HuggingFace model library browser</li>
+          <li class="on"><span class="check">✓</span> Text-to-image generation, offline</li>
+          <li class="on"><span class="check">✓</span> iPhone, iPad &amp; Mac</li>
+          <li class="on"><span class="check">✓</span> Trade-in program — upgrade anytime</li>
+          <li class="on"><span class="check">✓</span> Packs pre-installed</li>
+        </ul>
+        <a href="#early-access" class="tier-cta gold">Reserve a drive</a>
+      </div>
+
+    </div>
+
+    <p class="tiers-note">The drive is a one-time purchase with no subscription. If your business also wants custom tools and support, those have a <a href="/#pricing">monthly price</a>.</p>
+  </div>
+</section>
+
+<!-- ── Living Knowledge ── -->
+<section class="living" id="packs">
+  <div class="container">
+    <div class="living-layout">
+
+      <div class="living-copy">
+        <div class="section-eyebrow">Living knowledge packs</div>
+        <h2>Packs that remember<br>what they learn.</h2>
+        <p>
+          Knowledge packs are portable expertise modules — each with its own
+          agent, curated knowledge base, and pre-computed embeddings stored
+          on your drive as a <code style="font-family:var(--mono);font-size: 13px;background:var(--card);border:1px solid var(--line);padding:2px 6px;border-radius:3px;color:var(--soft)">.cap</code> file.
+        </p>
+        <p>
+          Some packs can fetch live data when you're online — a stock pack
+          pulls real-time quotes, a fantasy football pack gets this week's
+          injury report, a weather pack fetches a current forecast.
+        </p>
+        <p>
+          <strong>But here's what makes CappedAI different:</strong> that live data
+          doesn't disappear when the session ends. It gets embedded and written
+          permanently into the pack's local knowledge base on your drive.
+          The pack remembers what it learned.
+        </p>
+        <p>
+          On your next conversation — online or offline — the agent already
+          knows what it fetched last time. The longer you use a pack,
+          the smarter and more current it becomes.
+        </p>
+
+        <div class="differentiator">
+          <p>Every other AI tool fetches live data and forgets it.<br>
+          <strong>CappedAI packs remember.</strong></p>
+        </div>
+      </div>
+
+      <!-- Architecture diagram with write-back loop -->
+      <div>
+        <div class="arch-diagram-label">How living knowledge works</div>
+
+        <div class="arch-writeback-wrap">
+          <div class="arch-writeback-col">
+
+            <div class="arch-row">
+              <div class="arch-text">
+                <div class="arch-label">Your query</div>
+                <div class="arch-sub">main chat · pack chat · cross-pack</div>
+              </div>
+            </div>
+
+            <div class="arch-connector">RAG retrieval</div>
+
+            <div class="arch-row highlight-green">
+              <div class="arch-text">
+                <div class="arch-label">Local knowledge base</div>
+                <div class="arch-sub">SQLite · bge-small embeddings · on drive</div>
+              </div>
+              <div class="arch-badge grows">Grows over time</div>
+            </div>
+
+            <div class="arch-connector">agent decides if live data needed</div>
+
+            <div class="arch-row highlight-purple">
+              <div class="arch-text">
+                <div class="arch-label">CappedAI data services</div>
+                <div class="arch-sub">quotes · scores · forecasts · custom</div>
+              </div>
+              <div class="arch-badge opt">Online only</div>
+            </div>
+
+            <div class="arch-connector">embed + write back to drive</div>
+
+            <div class="arch-row highlight-teal">
+              <div class="arch-text">
+                <div class="arch-label">Permanent local storage</div>
+                <div class="arch-sub">live data becomes pack knowledge · persists offline</div>
+              </div>
+              <div class="arch-badge grows">Stays forever</div>
+            </div>
+
+            <div class="arch-connector">synthesized response</div>
+
+            <div class="arch-row">
+              <div class="arch-text">
+                <div class="arch-label">LLM inference</div>
+                <div class="arch-sub">llama.cpp · Metal GPU · fully local</div>
+              </div>
+              <div class="arch-badge local">On device</div>
+            </div>
+
+          </div>
+
+          <!-- Write-back feedback indicator -->
+          <div class="arch-feedback">
+            <div class="arch-feedback-line"></div>
+            <div class="arch-feedback-label">write-back loop</div>
+            <div class="arch-feedback-line"></div>
+            <div class="arch-feedback-arrow">↑</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pack examples -->
+    <div class="pack-grid">
+      <div class="pack-card">
+        <div class="pack-emoji">🌺</div>
+        <div class="pack-name">Hawaiian Vacation</div>
+        <div class="pack-agent">Agent: Kai</div>
+        <div class="pack-tags">
+          <span class="pack-tag offline">Offline</span>
+        </div>
+      </div>
+      <div class="pack-card">
+        <div class="pack-emoji">🏕️</div>
+        <div class="pack-name">Survivalist</div>
+        <div class="pack-agent">Agent: Ranger</div>
+        <div class="pack-tags">
+          <span class="pack-tag offline">Offline</span>
+        </div>
+      </div>
+      <div class="pack-card">
+        <div class="pack-emoji">🤠</div>
+        <div class="pack-name">Austin TX Summer</div>
+        <div class="pack-agent">Agent: Tex</div>
+        <div class="pack-tags">
+          <span class="pack-tag offline">Offline</span>
+        </div>
+      </div>
+      <div class="pack-card has-tools">
+        <div class="pack-emoji">📈</div>
+        <div class="pack-name">Stock Research</div>
+        <div class="pack-agent">Agent: coming soon</div>
+        <div class="pack-tags">
+          <span class="pack-tag offline">Offline</span>
+          <span class="pack-tag living">Living</span>
+        </div>
+      </div>
+      <div class="pack-card has-tools">
+        <div class="pack-emoji">🏈</div>
+        <div class="pack-name">Fantasy Football</div>
+        <div class="pack-agent">Agent: coming soon</div>
+        <div class="pack-tags">
+          <span class="pack-tag offline">Offline</span>
+          <span class="pack-tag living">Living</span>
+        </div>
+      </div>
+      <div class="pack-card" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:130px;">
+        <div style="font-size: 22px;margin-bottom:8px;">＋</div>
+        <div class="pack-name" style="color:var(--soft);">More coming</div>
+        <div class="pack-agent">legal · weather · travel &amp; more</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Model Library ── -->
+<section class="models-section" id="models">
+  <div class="container">
+    <div class="os-layout">
+
+      <div class="os-copy">
+        <div class="section-eyebrow">Model library</div>
+        <h2>The models are free.<br>Stop paying to access them.</h2>
+        <p>Qwen 3, Llama 4, Phi-4, Mistral — open-source models now match GPT on most real-world tasks. The weights are free. <span class="hl">You've been paying for someone else's server.</span></p>
+        <p>Drive owners browse and download from HuggingFace's full model catalog directly inside the app — chat models, image generators, embedding models. Downloaded to the drive, owned permanently. No API key. No billing relationship. No usage cap.</p>
+        <p>A 128 GB drive holds 15–20 models comfortably. When a better model ships, download it. The old one stays until you choose to remove it.</p>
+      </div>
+
+      <div class="model-browser">
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-title">CappedAI — Model Library</div>
+        </div>
+        <div class="browser-body">
+          <div class="search-bar">Search HuggingFace models...</div>
+          <div class="model-row">
+            <div class="model-info"><div class="model-name-text">Llama-3.2-3B-Instruct.Q4_K_M</div><div class="model-meta">Meta · Chat</div></div>
+            <div class="model-size">2.0 GB</div><button class="mbtn ok">Installed</button>
+          </div>
+          <div class="model-row">
+            <div class="model-info"><div class="model-name-text">Qwen3-8B-Instruct.Q4_K_M</div><div class="model-meta">Alibaba · Chat</div></div>
+            <div class="model-size">5.2 GB</div><button class="mbtn dl">Download</button>
+          </div>
+          <div class="model-row">
+            <div class="model-info"><div class="model-name-text">FLUX.1-schnell.Q8</div><div class="model-meta">Black Forest Labs · Image</div></div>
+            <div class="model-size">11.9 GB</div><button class="mbtn dl">Download</button>
+          </div>
+          <div class="model-row">
+            <div class="model-info"><div class="model-name-text">Phi-4-mini-instruct.Q4_K_M</div><div class="model-meta">Microsoft · Chat</div></div>
+            <div class="model-size">2.5 GB</div><button class="mbtn ok">Installed</button>
+          </div>
+          <div class="model-row">
+            <div class="model-info"><div class="model-name-text">nomic-embed-text-v1.5.Q4_0</div><div class="model-meta">Nomic · Embeddings</div></div>
+            <div class="model-size">270 MB</div><button class="mbtn lock">Drive only</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Platform & GPU table -->
+    <div style="margin-top: 72px;">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <div class="section-eyebrow">Platform support</div>
+        <h2 class="section-title">Built for Apple Silicon.</h2>
+        <p class="section-sub">
+          CappedAI uses Apple's Metal GPU framework for hardware-accelerated inference —
+          the same GPU that powers your device handles the AI.
+          No cloud. No external GPU. Just the silicon already in your hand.
+        </p>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width:100%; border-collapse: collapse; font-size: 14px;">
+          <thead>
+            <tr style="background: #f3f4f5; border-bottom: 2px solid rgba(211,10,10,0.3);">
+              <th style="text-align:left; padding: 14px 18px; color: #55585e; font-size: 13px; font-weight: 700;">Platform</th>
+              <th style="text-align:left; padding: 14px 18px; color: #55585e; font-size: 13px; font-weight: 700;">Chip</th>
+              <th style="text-align:left; padding: 14px 18px; color: #55585e; font-size: 13px; font-weight: 700;">GPU / Inference</th>
+              <th style="text-align:left; padding: 14px 18px; color: #55585e; font-size: 13px; font-weight: 700;">Framework</th>
+              <th style="text-align:left; padding: 14px 18px; color: #55585e; font-size: 13px; font-weight: 700;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #fff; border-bottom: 1px solid rgba(211,10,10,0.1);">
+              <td style="padding: 14px 18px;">
+                <div style="font-weight: 700; color: #17181a;">iPhone</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">iOS 16+</div>
+              </td>
+              <td style="padding: 14px 18px; color: #17181a;">A16, A17 Pro, A18</td>
+              <td style="padding: 14px 18px;">
+                <div style="color: #17181a;">Apple GPU · 5–6 core</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">Unified memory shared with CPU</div>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(85,88,94,0.15); color: #55585e; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">Metal</span>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(11,122,75,0.12); color: #0b7a4b; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">✓ Supported</span>
+              </td>
+            </tr>
+            <tr style="background: #fff; border-bottom: 1px solid rgba(211,10,10,0.1);">
+              <td style="padding: 14px 18px;">
+                <div style="font-weight: 700; color: #17181a;">iPad</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">iPadOS 16+</div>
+              </td>
+              <td style="padding: 14px 18px; color: #17181a;">M1, M2, M4 · A14+</td>
+              <td style="padding: 14px 18px;">
+                <div style="color: #17181a;">Apple GPU · up to 10 core</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">M-series iPads match MacBook performance</div>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(85,88,94,0.15); color: #55585e; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">Metal</span>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(11,122,75,0.12); color: #0b7a4b; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">✓ Supported</span>
+              </td>
+            </tr>
+            <tr style="background: #fff; border-bottom: 1px solid rgba(211,10,10,0.1);">
+              <td style="padding: 14px 18px;">
+                <div style="font-weight: 700; color: #17181a;">MacBook Air</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">macOS 13+</div>
+              </td>
+              <td style="padding: 14px 18px; color: #17181a;">M1, M2, M3, M4</td>
+              <td style="padding: 14px 18px;">
+                <div style="color: #17181a;">Apple GPU · 7–10 core</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">Fast enough for 7B–13B models comfortably</div>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(85,88,94,0.15); color: #55585e; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">Metal</span>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(11,122,75,0.12); color: #0b7a4b; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">✓ Supported</span>
+              </td>
+            </tr>
+            <tr style="background: #fff; border-bottom: 1px solid rgba(211,10,10,0.1);">
+              <td style="padding: 14px 18px;">
+                <div style="font-weight: 700; color: #17181a;">MacBook Pro</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">macOS 13+</div>
+              </td>
+              <td style="padding: 14px 18px; color: #17181a;">M1 Pro/Max, M2 Pro/Max, M3 Pro/Max, M4 Pro/Max</td>
+              <td style="padding: 14px 18px;">
+                <div style="color: #17181a;">Apple GPU · up to 40 core</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">70B+ models viable on Max chips</div>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(85,88,94,0.15); color: #55585e; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">Metal</span>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(11,122,75,0.12); color: #0b7a4b; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">✓ Supported</span>
+              </td>
+            </tr>
+            <tr style="background: #fff; border-bottom: 1px solid rgba(211,10,10,0.1);">
+              <td style="padding: 14px 18px;">
+                <div style="font-weight: 700; color: #17181a;">Mac mini / Mac Studio / iMac</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">macOS 13+</div>
+              </td>
+              <td style="padding: 14px 18px; color: #17181a;">M1–M4 · M2 Ultra / M3 Ultra</td>
+              <td style="padding: 14px 18px;">
+                <div style="color: #17181a;">Apple GPU · up to 76 core</div>
+                <div style="font-size: 13px; color: #55585e; margin-top: 2px;">Studio Ultra handles 70B+ at full quality</div>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(85,88,94,0.15); color: #55585e; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">Metal</span>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(11,122,75,0.12); color: #0b7a4b; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">✓ Supported</span>
+              </td>
+            </tr>
+            <tr style="background: #fff;">
+              <td style="padding: 14px 18px;">
+                <div style="font-weight: 700; color: #55585e;">Windows / Android</div>
+                <div style="font-size: 13px; color: #6a6d73; margin-top: 2px;">—</div>
+              </td>
+              <td style="padding: 14px 18px; color: #6a6d73;">Various</td>
+              <td style="padding: 14px 18px; color: #6a6d73;">No unified GPU framework</td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(23,24,26,0.05); color: #6a6d73; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">—</span>
+              </td>
+              <td style="padding: 14px 18px;">
+                <span style="background: rgba(23,24,26,0.05); color: #6a6d73; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">Not planned</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top: 16px; font-size: 13px; color: #55585e; text-align: center;">
+        Apple's unified memory architecture means the GPU and CPU share the same memory pool —
+        no data transfer bottleneck. This is why Apple Silicon runs large models faster than
+        discrete GPU setups with the same theoretical FLOPS.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Privacy ── -->
+<section class="privacy">
+  <div class="container">
+    <div class="privacy-layout">
+
+      <div class="privacy-copy">
+        <div class="section-eyebrow">Privacy</div>
+        <h2>Not a policy.<br>A physical reality.</h2>
+        <p>Every other AI tool processes your queries on a server somewhere. Policies change. Servers get breached. Companies get acquired.</p>
+        <p>CappedAI runs entirely on your own hardware. The models and your data live on your phone or drive — never on a server. Inference runs on your device's CPU or GPU. There is nothing in the cloud to breach, subpoena, or shut down.</p>
+        <p>When a pack fetches live data, that's an explicit network call made by the pack — and the result is written to your drive, not to our servers. Your conversation context never leaves your device.</p>
+        <ul class="privacy-list">
+          <li>Conversations never leave your device</li>
+          <li>No account means no data profile</li>
+          <li>Local AI services are key-protected, re-keyed every launch</li>
+          <li>Connected-account tokens live in your OS keychain, not on the drive</li>
+          <li>Drive licensing validated locally — no phone-home</li>
+          <li>Live data fetched by packs is stored on your drive, not ours</li>
+          <li>Works in air-gapped environments</li>
+          <li>Generated images stay on the drive</li>
+        </ul>
+      </div>
+
+      <div class="data-flow">
+        <div class="flow-label-head">Where your data goes</div>
+
+        <div class="flow-row">
+          <div class="flow-text"><div class="flow-label">Conversations</div><div class="flow-sub">Stored on device / drive</div></div>
+          <div class="flow-badge local">Local only</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-text"><div class="flow-label">AI inference</div><div class="flow-sub">llama.cpp · Metal · Apple platforms only</div></div>
+          <div class="flow-badge local">Local only</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-text"><div class="flow-label">Documents you upload</div><div class="flow-sub">Indexed locally, never uploaded</div></div>
+          <div class="flow-badge local">Local only</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-text"><div class="flow-label">Live data fetched by packs</div><div class="flow-sub">Written to your drive, not our servers</div></div>
+          <div class="flow-badge local">Yours permanently</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-text"><div class="flow-label">Drive license validation</div><div class="flow-sub">RSA signature · baked-in public key</div></div>
+          <div class="flow-badge local">No server call</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-text"><div class="flow-label">Local AI services</div><div class="flow-sub">Bound to 127.0.0.1 · new key each launch</div></div>
+          <div class="flow-badge local">Authenticated</div>
+        </div>
+        <div class="flow-row" style="border:1px solid rgba(239,68,68,0.2);background:rgba(239,68,68,0.04);">
+          <div class="flow-text"><div class="flow-label">Your queries / context</div><div class="flow-sub">Never sent to any server</div></div>
+          <div class="flow-badge blocked">Never</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="early-access">
+  <div class="container">
+    <h2>Be first to get<br><em style="font-style:normal;color:var(--red);">CappedAI.</em></h2>
+    <p>Join the list for launch updates. iOS app and drives coming soon.</p>
+    <div class="cta-buttons">
+      <div class="cta-coming-soon">iOS App <span class="cs-badge">Coming Soon</span></div>
+      <a href="#early-access" class="cta-drive">Get notified when drives ship</a>
+    </div>
+    <p class="cta-or">Leave your email and we'll reach out when the iOS app and drives are ready.<br><span style="font-size: 13px;color:var(--soft);">Interested in a drive? Just mention it in a reply — we'll be in touch.</span></p>
+    <form class="cta-form" id="cta-form" onsubmit="handleSubmit(event,'cta')">
+      <input type="email" placeholder="your@email.com" autocomplete="email">
+      <button type="submit">Notify me</button>
+    </form>
+    <div class="success-msg" id="cta-success" style="justify-content:center;margin-top:14px;">✓ You're on the list. Talk soon.</div>
+    <p style="margin-top:28px;font-size: 13px;color:var(--soft);">Built in Austin, TX &nbsp;·&nbsp; CappedAI LLC</p>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <p class="foot-slogan">Cap your AI spend. Keep your intellectual property private.</p>
+  <span>© 2026 CappedAI LLC, Austin, TX</span>
+  <a href="/">Home</a>
+  <a href="/private-ai.html">Private AI</a>
+  <a href="/privacy.html">Privacy</a>
+  <a href="mailto:hello@cappedai.com">hello@cappedai.com</a>
+</footer>
+
+<script>
+  async function handleSubmit(e, id) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    const email = form.querySelector('input[type="email"]').value;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: '2a5913a7-9b15-42bd-9bbd-9d1364477d3d',
+          subject: 'CappedAI early access request',
+          email,
+        }),
+      });
+      if (!res.ok) throw new Error('Failed');
+      form.style.display = 'none';
+      document.getElementById(id + '-success').classList.add('show');
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Try again';
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -12,148 +12,130 @@
   <meta property="og:image" content="https://www.cappedai.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.cappedai.com/og-image.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
+    @font-face {
+      font-family: Figtree; src: url(figtree.woff2) format('woff2');
+      font-weight: 300 900; font-display: swap;
+    }
     :root {
-      --navy:        #0D1B2A;
-      --navy-mid:    #0F2236;
-      --navy-card:   #112540;
-      --blue:        #1E88E5;
-      --green:       #10B981;
-      --amber:       #F59E0B;
-      --white:       #EFF4FA;
-      --white-dim:   #7A99B8;
-      --border:      rgba(30,136,229,0.16);
-      --max:         760px;
-      --pad:         clamp(20px, 5vw, 56px);
-      --font-serif:  'Georgia', 'Times New Roman', serif;
-      --font-sans:   system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --font-mono:   'SF Mono', 'Fira Code', 'Consolas', monospace;
+      color-scheme: light;
+      --bg: #fff; --mist: #f3f4f5; --card: #fff;
+      --red: #d30a0a; --red-deep: #a80606; --red-pale: #ffe5e5;
+      --ink: #17181a; --soft: #55585e; --line: #dedfe2;
+      --green: #0b7a4b; --green-pale: #e3f4ec;
+      --max: 800px; --pad: 20px;
+      --gutter: max(20px, calc((100vw - 1180px) / 2));
+      --font: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'SF Mono', 'Fira Code', Consolas, monospace;
     }
 
     body {
-      background: var(--navy); color: var(--white);
-      font-family: var(--font-sans); font-size: 17px;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font); font-size: 17px;
       line-height: 1.7; -webkit-font-smoothing: antialiased;
     }
 
     .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 
-    /* ── Nav ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(13,27,42,0.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+    /* ── Nav and footer, shared with the homepage ── */
+    .nav {
+      position: sticky; top: 0; z-index: 10; background: #fff;
+      display: flex; align-items: center; gap: 30px;
+      height: 72px; padding: 0 var(--gutter); border-bottom: 1px solid var(--line);
     }
-    .nav-inner {
-      max-width: 1060px; margin: 0 auto; padding: 0 var(--pad);
-      height: 58px; display: flex; align-items: center; justify-content: space-between;
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+    .nav-link { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; }
+    .nav-link:hover { color: var(--red); }
+    .nav-cta {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px;
+      background: var(--red); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap;
     }
-    .nav-logo { font-family: var(--font-serif); font-size: 19px; color: var(--white); letter-spacing: -0.02em;
-                text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    .nav-logo img { width: 30px; height: 30px; display: block; }
-    .nav-logo em { font-style: normal; color: var(--blue); }
-    .nav-right { display: flex; align-items: center; gap: 22px; }
-    .nav-link { color: var(--white-dim); text-decoration: none; font-size: 14.5px; }
-    .nav-link:hover { color: var(--white); }
+    .nav-cta:hover { background: var(--red-deep); }
+    footer { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding: 32px var(--gutter); border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+    footer span { margin-right: auto; }
+    .foot-slogan { flex-basis: 100%; margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }
+    footer a { color: inherit; text-decoration: none; padding: 8px 0; }
+    footer a:hover { color: var(--red); }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 760px) { .nav-link { display: none; } }
 
     /* ── Page ── */
     .page { padding: clamp(48px, 7vw, 88px) 0 clamp(64px, 8vw, 104px); }
 
     .eyebrow {
-      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--blue); margin-bottom: 14px;
+      font-size: 16px; font-weight: 600; color: var(--red); margin-bottom: 14px;
     }
     h1 {
-      font-family: var(--font-serif); font-weight: 400;
+      font-family: var(--font); font-weight: 700;
       font-size: clamp(34px, 5.5vw, 46px); line-height: 1.12;
       letter-spacing: -0.02em; margin-bottom: 16px;
     }
     .updated {
-      font-family: var(--font-mono); font-size: 13px;
-      color: var(--white-dim); margin-bottom: 40px;
+      font-size: 15px;
+      color: var(--soft); margin-bottom: 40px;
     }
 
     h2 {
-      font-family: var(--font-serif); font-weight: 400;
+      font-family: var(--font); font-weight: 700;
       font-size: clamp(23px, 3.2vw, 28px); line-height: 1.25;
       letter-spacing: -0.015em; margin: 48px 0 14px;
-      padding-top: 28px; border-top: 1px solid var(--border);
+      padding-top: 28px; border-top: 1px solid var(--line);
     }
     h3 {
-      font-size: 17px; font-weight: 600; color: var(--white);
+      font-size: 17px; font-weight: 600; color: var(--ink);
       margin: 26px 0 8px;
     }
-    p { margin-bottom: 16px; color: #C7D6E6; }
-    a { color: var(--blue); }
-    strong { color: var(--white); font-weight: 600; }
+    p { margin-bottom: 16px; color: #3c3e43; }
+    a { color: var(--red); }
+    strong { color: var(--ink); font-weight: 600; }
     code {
-      font-family: var(--font-mono); font-size: 0.88em;
-      background: rgba(30,136,229,0.10); border: 1px solid var(--border);
-      border-radius: 4px; padding: 1px 5px; color: #9EC5EA;
+      font-family: var(--mono); font-size: 0.88em;
+      background: var(--mist); border: 1px solid var(--line);
+      border-radius: 4px; padding: 1px 5px; color: var(--ink);
     }
 
     ul { margin: 0 0 18px 0; padding-left: 0; list-style: none; }
     li {
       position: relative; padding-left: 26px; margin-bottom: 10px;
-      color: #C7D6E6;
+      color: #3c3e43;
     }
     li::before {
       content: ''; position: absolute; left: 8px; top: 12px;
-      width: 5px; height: 5px; border-radius: 50%; background: var(--blue);
+      width: 5px; height: 5px; border-radius: 50%; background: var(--red);
     }
 
     /* Summary callout */
     .summary {
-      background: var(--navy-card); border: 1px solid var(--border);
-      border-left: 3px solid var(--green);
+      background: var(--mist);
       border-radius: 10px; padding: 24px 26px; margin-bottom: 8px;
     }
     .summary p:last-child { margin-bottom: 0; }
-    .summary .lead { color: var(--white); font-size: 18px; }
+    .summary .lead { color: var(--ink); font-size: 18px; }
 
     .note {
-      background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.22);
+      background: rgba(23,24,26,0.07); border: 1px solid rgba(23,24,26,0.22);
       border-radius: 10px; padding: 18px 22px; margin: 22px 0;
     }
     .note p:last-child { margin-bottom: 0; }
-    .note strong { color: var(--amber); }
+    .note strong { color: var(--ink); }
 
-    /* ── Footer ── */
-    footer { border-top: 1px solid var(--border); padding: 40px 0; }
-    .footer-inner {
-      max-width: 1060px; margin: 0 auto; padding: 0 var(--pad);
-      display: flex; flex-wrap: wrap; gap: 18px;
-      align-items: center; justify-content: space-between;
-    }
-    .footer-logo { font-family: var(--font-serif); font-size: 17px;
-                   display: flex; align-items: center; gap: 9px; }
-    .footer-logo img { width: 24px; height: 24px; display: block; opacity: 0.9; }
-    .footer-logo em { font-style: normal; color: var(--blue); }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .footer-links a { color: var(--white-dim); text-decoration: none; font-size: 14px; }
-    .footer-links a:hover { color: var(--white); }
-    .footer-copy { color: var(--white-dim); font-size: 13.5px; }
   </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a href="/" class="nav-logo">
-      <img src="logo-64.png" width="30" height="30" alt="CappedAI logo">
-      <span><em>Capped</em>AI</span>
-    </a>
-    <div class="nav-right">
-      <a href="/#packs" class="nav-link">Packs</a>
-      <a href="/#models" class="nav-link">Models</a>
-      <a href="/#early-access" class="nav-link">Early Access</a>
-    </div>
-  </div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><img src="logo-64.png" width="36" height="36" alt="">CappedAI</a>
+  <a href="/#build" class="nav-link">What we build</a>
+  <a href="/#uses" class="nav-link">Who it helps</a>
+  <a href="/private-ai.html" class="nav-link">Private AI</a>
+  <a href="/#contact" class="nav-cta">Get in touch</a>
 </nav>
 
 <div class="page">
@@ -161,11 +143,11 @@
 
     <div class="eyebrow">Legal</div>
     <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: August 26, 2026</div>
+    <div class="updated">Last updated: December 21, 2026</div>
 
     <div class="summary">
-      <p class="lead"><strong>The short version:</strong> your conversations never leave your device.</p>
-      <p>CappedAI runs AI models locally on your own hardware. We don't operate a server that
+      <p class="lead"><strong>The short version:</strong> your conversations in the CappedAI apps never leave your device.</p>
+      <p>The CappedAI apps run AI models locally on your own hardware. We don't operate a server that
       processes your chats, we don't have user accounts, we don't use analytics or tracking, and
       we don't sell data to anyone. The sections below explain the few times the app does touch
       the network, and exactly what happens when it does.</p>
@@ -174,7 +156,8 @@
     <h2>Who we are</h2>
     <p>CappedAI LLC, based in Austin, Texas. You can reach us at
     <a href="mailto:hello@cappedai.com">hello@cappedai.com</a>. This policy covers the CappedAI
-    apps and this website.</p>
+    apps and this website. It does not cover custom tools we build for business clients, which
+    may work differently from the apps, including by using cloud services.</p>
 
     <h2>What stays on your device</h2>
     <p>All AI processing happens locally, on your device's own processor. Specifically, these
@@ -261,10 +244,11 @@
     </div>
 
     <h2>This website</h2>
-    <p>If you enter your email address to join the early-access list, that address is sent to us
-    through <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a>, a third-party
-    form service, and we use it only to contact you about CappedAI. We don't sell or share it. Ask
-    us at any time to remove you from the list and we will.</p>
+    <p>If you join the early-access list, we receive your email address. If you use the contact
+    form, we receive your name, email address, business name, and message. Both are sent to us through <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a>, a third-party
+    form service, and we use what you send only to contact you about CappedAI and to respond to
+    your inquiry. We don't sell it or share it with anyone else. Ask us at any time to delete it and
+    we will.</p>
     <p>This site runs no analytics, no advertising trackers, and sets no tracking cookies. Our
     hosting provider keeps standard server logs, as essentially all web hosts do.</p>
 
@@ -287,8 +271,8 @@
     <p>Your app data lives on your device and is under your control — you can delete conversations,
     packs, models, and memory at any time from within the app, and deleting the app removes what
     remains. Because we hold no account data, there is typically nothing on our side to request or
-    delete. The exception is your email address if you joined the early-access list; write to us
-    and we'll remove it.</p>
+    delete. The exception is anything you sent us through this website, such as your email
+    address or a contact form message; write to us and we'll remove it.</p>
 
     <h2>Changes</h2>
     <p>If we change this policy, we'll update the date at the top of this page. Material changes to
@@ -302,19 +286,12 @@
 </div>
 
 <footer>
-  <div class="footer-inner">
-    <div class="footer-logo">
-      <img src="logo-64.png" width="24" height="24" alt="">
-      <span><em>Capped</em>AI LLC</span>
-    </div>
-    <div class="footer-links">
-      <a href="mailto:hello@cappedai.com">Contact</a>
-      <a href="/#packs">Packs</a>
-      <a href="/#models">Models</a>
-      <a href="/privacy.html">Privacy</a>
-    </div>
-    <div class="footer-copy">© 2026 CappedAI LLC</div>
-  </div>
+  <p class="foot-slogan">Cap your AI spend. Keep your intellectual property private.</p>
+  <span>© 2026 CappedAI LLC, Austin, TX</span>
+  <a href="/">Home</a>
+  <a href="/private-ai.html">Private AI</a>
+  <a href="/privacy.html">Privacy</a>
+  <a href="mailto:hello@cappedai.com">hello@cappedai.com</a>
 </footer>
 
 </body>
